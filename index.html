@@ -1,1 +1,379 @@
-test
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BJP Madurai | Mission 2026 - Official Website</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --bjp-saffron: #FF9933;
+            --bjp-green: #138808;
+            --bjp-white: #FFFFFF;
+            --bjp-dark: #333333;
+            --bjp-light: #f4f4f4;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            line-height: 1.6;
+            color: var(--bjp-dark);
+            scroll-behavior: smooth;
+        }
+
+        /* --- Navigation --- */
+        nav {
+            background: var(--bjp-white);
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            padding: 1rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            font-weight: 700;
+            color: var(--bjp-saffron);
+            font-size: 1.5rem;
+        }
+
+        .logo img {
+            height: 50px;
+            margin-right: 10px;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+        }
+
+        .nav-links li {
+            margin-left: 20px;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--bjp-dark);
+            font-weight: 600;
+            transition: 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--bjp-saffron);
+        }
+
+        /* --- Hero Section --- */
+        .hero {
+            height: 80vh;
+            background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), 
+                        url('https://images.unsplash.com/photo-1582510003544-4d00b7f74220?auto=format&fit=crop&q=80&w=1600') no-repeat center center/cover;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            color: white;
+            padding: 0 20px;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+            text-transform: uppercase;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 800px;
+            margin-bottom: 2rem;
+        }
+
+        .cta-btn {
+            background: var(--bjp-saffron);
+            color: white;
+            padding: 12px 30px;
+            text-decoration: none;
+            border-radius: 5px;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .cta-btn:hover {
+            background: var(--bjp-green);
+        }
+
+        /* --- Sections General --- */
+        section {
+            padding: 80px 10%;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .section-title h2 {
+            font-size: 2.5rem;
+            color: var(--bjp-saffron);
+        }
+
+        .section-title .underline {
+            width: 80px;
+            height: 4px;
+            background: var(--bjp-green);
+            margin: 10px auto;
+        }
+
+        /* --- Leadership Grid --- */
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+        }
+
+        .leader-card {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            text-align: center;
+            transition: transform 0.3s;
+        }
+
+        .leader-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .leader-card img {
+            width: 100%;
+            height: 300px;
+            object-fit: cover;
+        }
+
+        .leader-info {
+            padding: 20px;
+        }
+
+        .leader-info h3 {
+            margin-bottom: 5px;
+            color: var(--bjp-dark);
+        }
+
+        .leader-info p {
+            color: var(--bjp-green);
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+
+        /* --- News Section --- */
+        .news-item {
+            display: flex;
+            background: var(--bjp-light);
+            margin-bottom: 20px;
+            border-left: 5px solid var(--bjp-saffron);
+            padding: 20px;
+        }
+
+        .news-date {
+            min-width: 100px;
+            font-weight: bold;
+            color: var(--bjp-saffron);
+        }
+
+        /* --- Contact --- */
+        .contact-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 40px;
+        }
+
+        .contact-info, .contact-form {
+            flex: 1;
+            min-width: 300px;
+        }
+
+        input, textarea {
+            width: 100%;
+            padding: 12px;
+            margin-bottom: 15px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+        }
+
+        .submit-btn {
+            background: var(--bjp-green);
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            cursor: pointer;
+            border-radius: 5px;
+            font-weight: bold;
+        }
+
+        /* --- Footer --- */
+        footer {
+            background: #222;
+            color: white;
+            padding: 40px 10%;
+            text-align: center;
+        }
+
+        .social-icons a {
+            color: white;
+            margin: 0 10px;
+            font-size: 1.5rem;
+            transition: 0.3s;
+        }
+
+        .social-icons a:hover {
+            color: var(--bjp-saffron);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2.5rem; }
+            .nav-links { display: none; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div class="logo">
+            <img src="https://upload.wikimedia.org/wikipedia/en/thumb/1/1e/Bharatiya_Janata_Party_logo.svg/1200px-Bharatiya_Janata_Party_logo.svg.png" alt="BJP Logo">
+            MADURAI BJP
+        </div>
+        <ul class="nav-links">
+            <li><a href="#home">Home</a></li>
+            <li><a href="#about">About Us</a></li>
+            <li><a href="#leaders">Leadership</a></li>
+            <li><a href="#news">News</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+    </nav>
+
+    <section class="hero" id="home">
+        <h1>Transforming Madurai</h1>
+        <p>Towards a developed Tamil Nadu. Empowering every citizen through the vision of <b>Sabka Saath, Sabka Vikas, Sabka Vishwas.</b></p>
+        <a href="#about" class="cta-btn">Learn Our Vision</a>
+    </section>
+
+    <section id="about">
+        <div class="section-title">
+            <h2>Our Mission</h2>
+            <div class="underline"></div>
+        </div>
+        <div style="text-align: center; max-width: 900px; margin: 0 auto;">
+            <p>The Bharatiya Janata Party (BJP) Madurai unit is dedicated to restoring the cultural glory of the Temple City while driving modern infrastructure and industrial growth. As we move towards the 2026 Assembly Elections, our focus remains on clean governance, youth employment, and the welfare of the last person in line (Antyodaya).</p>
+        </div>
+    </section>
+
+    <section id="leaders" style="background: var(--bjp-light);">
+        <div class="section-title">
+            <h2>Our Leaders</h2>
+            <div class="underline"></div>
+        </div>
+        <div class="grid">
+            <div class="leader-card">
+                <img src="https://images.unsplash.com/photo-1556157382-9792bf971ad5?auto=format&fit=crop&q=80&w=400" alt="State President">
+                <div class="leader-info">
+                    <h3>Nainar Nagendran</h3>
+                    <p>State President, BJP Tamil Nadu</p>
+                </div>
+            </div>
+            <div class="leader-card">
+                <img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?auto=format&fit=crop&q=80&w=400" alt="K Annamalai">
+                <div class="leader-info">
+                    <h3>K. Annamalai</h3>
+                    <p>Former State President & Key Visionary</p>
+                </div>
+            </div>
+            <div class="leader-card">
+                <img src="https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?auto=format&fit=crop&q=80&w=400" alt="District Representative">
+                <div class="leader-info">
+                    <h3>Raama Sreenivasan</h3>
+                    <p>State Secretary & Madurai In-charge</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="news">
+        <div class="section-title">
+            <h2>Latest News</h2>
+            <div class="underline"></div>
+        </div>
+        <div class="news-item">
+            <div class="news-date">JAN 23, 2026</div>
+            <div class="news-content">
+                <h3>NDA Mega Rally Announced</h3>
+                <p>Prime Minister Narendra Modi to address a historic gathering for the 2026 Assembly Election campaign.</p>
+            </div>
+        </div>
+        <div class="news-item">
+            <div class="news-date">JAN 10, 2026</div>
+            <div class="news-content">
+                <h3>Madurai Smart City Review</h3>
+                <p>BJP leaders inspect the progress of central government funded projects in Madurai North.</p>
+            </div>
+        </div>
+        <div class="news-item">
+            <div class="news-date">DEC 28, 2025</div>
+            <div class="news-content">
+                <h3>New Membership Drive</h3>
+                <p>Over 50,000 new members joined the BJP Madurai District unit in the last 30 days.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact" style="background: var(--bjp-light);">
+        <div class="section-title">
+            <h2>Connect With Us</h2>
+            <div class="underline"></div>
+        </div>
+        <div class="contact-container">
+            <div class="contact-info">
+                <h3>District Office</h3>
+                <p><i class="fas fa-map-marker-alt"></i> 24, Near Income Tax Office, Reserve Police Line, Madurai-625002, Tamil Nadu</p>
+                <p><i class="fas fa-phone"></i> +91 63829 63645</p>
+                <p><i class="fas fa-envelope"></i> contact@bjpmadurai.org</p>
+                <div style="margin-top: 20px;">
+                    <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3929.982260830748!2d78.1348!3d9.9252!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zOcKwNTUnMzAuNyJOIDc4wrAwOCcwNS4zIkU!5e0!3m2!1sen!2sin!4v1620000000000" width="100%" height="250" style="border:0;" allowfullscreen="" loading="lazy"></iframe>
+                </div>
+            </div>
+            <div class="contact-form">
+                <form>
+                    <input type="text" placeholder="Your Name" required>
+                    <input type="email" placeholder="Your Email" required>
+                    <textarea rows="5" placeholder="Your Message"></textarea>
+                    <button type="submit" class="submit-btn">Send Message</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2026 BJP Madurai District. All Rights Reserved.</p>
+        <div class="social-icons" style="margin-top: 15px;">
+            <a href="#"><i class="fab fa-facebook"></i></a>
+            <a href="#"><i class="fab fa-twitter"></i></a>
+            <a href="#"><i class="fab fa-instagram"></i></a>
+            <a href="#"><i class="fab fa-youtube"></i></a>
+        </div>
+    </footer>
+
+</body>
+</html>
